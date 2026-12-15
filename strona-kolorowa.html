@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samo Się AI | Automatyzacje AI dla firm</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16141f; --bg:#fff7ee; --coral:#ff6b4a; --violet:#6c4bff; --mint:#3fd6a5; --sun:#ffc93c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Space Grotesk',sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+  .logo { font-weight:700; font-size:24px; }
+  .logo span { display:inline-block; background:var(--sun); padding:0 8px; border-radius:8px; transform:rotate(-3deg); }
+  nav a { color:var(--ink); text-decoration:none; font-weight:600; margin-left:22px; }
+  header { padding:70px 0 90px; position:relative; }
+  .tag { display:inline-block; background:var(--mint); padding:6px 16px; border-radius:99px; font-weight:600; font-size:14px; border:2px solid var(--ink); }
+  h1 { font-size:clamp(44px,8vw,92px); line-height:1; margin:26px 0; font-weight:700; letter-spacing:-2px; }
+  h1 .hl { color:var(--violet); }
+  h1 .under { background:linear-gradient(transparent 62%, var(--coral) 62%); }
+  header p { font-size:21px; max-width:600px; }
+  .btn { display:inline-block; margin-top:36px; background:var(--ink); color:#fff; padding:18px 34px; border-radius:14px; font-weight:700; text-decoration:none; font-size:18px; box-shadow:6px 6px 0 var(--coral); transition:.2s; }
+  .btn:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--coral); }
+  .blob { position:absolute; right:0; top:60px; width:220px; height:220px; border-radius:50%; background:var(--sun); border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:84px; animation:float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-16px) rotate(6deg); } }
+  section { padding:70px 0; }
+  h2 { font-size:44px; margin-bottom:36px; letter-spacing:-1px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .card { border:3px solid var(--ink); border-radius:22px; padding:30px; box-shadow:6px 6px 0 var(--ink); }
+  .card:nth-child(1){background:#ffe1d8} .card:nth-child(2){background:#e5deff} .card:nth-child(3){background:#d6f7ea}
+  .card .ico { font-size:40px; }
+  .card h3 { font-size:22px; margin:12px 0 8px; }
+  .before-after { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .ba { border-radius:22px; padding:30px; border:3px solid var(--ink); }
+  .ba.before { background:#fff; }
+  .ba.after { background:var(--violet); color:#fff; }
+  .ba h3 { margin-bottom:12px; font-size:22px; }
+  .ba li { margin:8px 0 8px 20px; }
+  .about { background:var(--ink); color:#fff; border-radius:28px; padding:56px; }
+  .about h2 { color:var(--sun); }
+  .about p { font-size:20px; max-width:700px; margin-bottom:14px; }
+  .contact { text-align:center; }
+  .links { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  .links a { border:3px solid var(--ink); padding:18px 30px; border-radius:16px; font-weight:700; font-size:20px; text-decoration:none; color:var(--ink); box-shadow:5px 5px 0 var(--ink); }
+  .links a.mail { background:var(--sun); } .links a.ig { background:var(--coral); color:#fff; }
+  footer { text-align:center; padding:40px 0; font-size:14px; }
+  @media (max-width:760px){ .blob{display:none} .before-after{grid-template-columns:1fr} .about{padding:32px} nav div{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><span>Samo Się AI</span> ⚡</div>
+    <div><a href="#uslugi">Usługi</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="https://instagram.com/samosie.ai" target="_blank">📸 @samosie.ai</a></div>
+  </nav>
+
+  <header>
+    <div class="blob">🤖</div>
+    <span class="tag">✨ Automatyzacje AI dla firm</span>
+    <h1>Twoja firma.<br><span class="hl">Mniej klikania.</span><br><span class="under">Więcej czasu.</span></h1>
+    <p>Cześć! Pomożemy Ci usprawnić Twój biznes, żeby nudne, powtarzalne rzeczy działy się same.</p>
+    <a class="btn" href="#kontakt">Odzyskaj swój czas →</a>
+  </header>
+
+  <section id="uslugi">
+    <h2>Co robimy?</h2>
+    <div class="cards">
+      <div class="card"><div class="ico">🔍</div><h3>Szukamy złodziei czasu</h3><p>Sprawdzamy, co w Twojej firmie robicie ręcznie, a mogłoby się robić samo.</p></div>
+      <div class="card"><div class="ico">🤖</div><h3>Budujemy automaty z AI</h3><p>Odpowiedzi na maile, faktury, raporty, posty. Twój cyfrowy pomocnik pracuje 24/7.</p></div>
+      <div class="card"><div class="ico">🚀</div><h3>Usprawniamy pracę zespołu</h3><p>Mniej chaosu, mniej „kto to miał zrobić?”, więcej płynnej roboty.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Jak to wygląda?</h2>
+    <div class="before-after">
+      <div class="ba before"><h3>😩 Przed</h3><ul><li>Przepisywanie danych do tabelek</li><li>Te same odpowiedzi na maile w kółko</li><li>Godziny na raporty</li></ul></div>
+      <div class="ba after"><h3>😎 Po</h3><ul><li>Dane same lądują tam, gdzie trzeba</li><li>AI przygotowuje odpowiedzi za Ciebie</li><li>Raport gotowy, zanim zrobisz kawę</li></ul></div>
+    </div>
+  </section>
+
+  <section id="o-nas">
+    <div class="about">
+      <h2>Kim jesteśmy?</h2>
+      <p>Jesteśmy Samo Się AI. Uwielbiamy, kiedy rzeczy działają gładko i nikt nie traci czasu na nudną robotę.</p>
+      <p>Tłumaczymy technologię po ludzku i dopasowujemy rozwiązania do Twojej firmy, a nie odwrotnie.</p>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <h2>Pogadajmy! 👋</h2>
+    <div class="links">
+      <a class="mail" href="mailto:kontakt@twojadomena.pl">✉️ kontakt@twojadomena.pl</a>
+      <a class="ig" href="https://instagram.com/samosie.ai" target="_blank">📸 @samosie.ai</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Samo Się AI · <a href="https://instagram.com/samosie.ai" target="_blank" style="color:inherit">@samosie.ai</a></footer>
+</div>
+</body>
+</html>
