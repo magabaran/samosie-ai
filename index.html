@@ -2,101 +2,489 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samo Się AI | Automatyzacje AI dla firm</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samo Się AI – automatyzacje AI, social media, strony i programy dla firm</title>
+<meta name="description" content="Samo Się AI: automatyzacje AI, prowadzenie social mediów, strony internetowe i programy szyte na miarę. Technologia po ludzku.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16141f; --bg:#fff7ee; --coral:#ff6b4a; --violet:#6c4bff; --mint:#3fd6a5; --sun:#ffc93c; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Space Grotesk',sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
-  .logo { font-weight:700; font-size:24px; }
-  .logo span { display:inline-block; background:var(--sun); padding:0 8px; border-radius:8px; transform:rotate(-3deg); }
-  nav a { color:var(--ink); text-decoration:none; font-weight:600; margin-left:22px; }
-  header { padding:70px 0 90px; position:relative; }
-  .tag { display:inline-block; background:var(--mint); padding:6px 16px; border-radius:99px; font-weight:600; font-size:14px; border:2px solid var(--ink); }
-  h1 { font-size:clamp(44px,8vw,92px); line-height:1; margin:26px 0; font-weight:700; letter-spacing:-2px; }
-  h1 .hl { color:var(--violet); }
-  h1 .under { background:linear-gradient(transparent 62%, var(--coral) 62%); }
-  header p { font-size:21px; max-width:600px; }
-  .btn { display:inline-block; margin-top:36px; background:var(--ink); color:#fff; padding:18px 34px; border-radius:14px; font-weight:700; text-decoration:none; font-size:18px; box-shadow:6px 6px 0 var(--coral); transition:.2s; }
-  .btn:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--coral); }
-  .blob { position:absolute; right:0; top:60px; width:220px; height:220px; border-radius:50%; background:var(--sun); border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:84px; animation:float 4s ease-in-out infinite; }
-  @keyframes float { 50% { transform:translateY(-16px) rotate(6deg); } }
-  section { padding:70px 0; }
-  h2 { font-size:44px; margin-bottom:36px; letter-spacing:-1px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
-  .card { border:3px solid var(--ink); border-radius:22px; padding:30px; box-shadow:6px 6px 0 var(--ink); }
-  .card:nth-child(1){background:#ffe1d8} .card:nth-child(2){background:#e5deff} .card:nth-child(3){background:#d6f7ea}
-  .card .ico { font-size:40px; }
-  .card h3 { font-size:22px; margin:12px 0 8px; }
-  .before-after { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .ba { border-radius:22px; padding:30px; border:3px solid var(--ink); }
-  .ba.before { background:#fff; }
-  .ba.after { background:var(--violet); color:#fff; }
-  .ba h3 { margin-bottom:12px; font-size:22px; }
-  .ba li { margin:8px 0 8px 20px; }
-  .about { background:var(--ink); color:#fff; border-radius:28px; padding:56px; }
-  .about h2 { color:var(--sun); }
-  .about p { font-size:20px; max-width:700px; margin-bottom:14px; }
-  .contact { text-align:center; }
-  .links { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
-  .links a { border:3px solid var(--ink); padding:18px 30px; border-radius:16px; font-weight:700; font-size:20px; text-decoration:none; color:var(--ink); box-shadow:5px 5px 0 var(--ink); }
-  .links a.mail { background:var(--sun); } .links a.ig { background:var(--coral); color:#fff; }
-  footer { text-align:center; padding:40px 0; font-size:14px; }
-  @media (max-width:760px){ .blob{display:none} .before-after{grid-template-columns:1fr} .about{padding:32px} nav div{display:none} }
+  :root{
+    --fiolet:#6d4aff; --roz:#ff5c8a; --pomarancz:#ffb547; --mieta:#2ed3b7;
+    --granat:#1d1640; --tekst:#3a3556; --szary:#7a7495; --tlo:#fbf9ff; --karta:#fff;
+    --gradient:linear-gradient(90deg,var(--fiolet),var(--roz),var(--pomarancz));
+    --promien:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tekst);background:var(--tlo);line-height:1.6;font-size:1.02rem;overflow-x:hidden}
+  a{color:inherit}
+  .kontener{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .gradient-tekst{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- Nagłówek ---------- */
+  .naglowek{position:sticky;top:0;z-index:20;background:rgba(251,249,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ece7ff}
+  .naglowek .kontener{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--granat);letter-spacing:-.5px}
+  .menu ul{list-style:none;display:flex;gap:.3rem}
+  .menu a{text-decoration:none;font-weight:600;color:var(--granat);padding:.45rem .8rem;border-radius:999px;font-size:.95rem;transition:.2s}
+  .menu a:hover{background:#efeaff;color:var(--fiolet)}
+
+  /* ---------- Przyciski ---------- */
+  .przycisk{display:inline-block;padding:.9rem 1.7rem;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--fiolet),var(--roz));box-shadow:0 10px 25px rgba(109,74,255,.3);transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+  .przycisk:hover,.przycisk:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(255,92,138,.35)}
+  .przycisk--maly{padding:.55rem 1.1rem;font-size:.9rem}
+  .przycisk--jasny{background:#fff;color:var(--fiolet)}
+  .przycisk--obrys{background:transparent;color:var(--granat);box-shadow:inset 0 0 0 2px #ddd5ff}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:5.5rem 0 4rem;text-align:center;overflow:hidden}
+  .plama{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:plywanie 14s ease-in-out infinite alternate}
+  .plama.p1{width:380px;height:380px;background:var(--roz);top:-110px;left:-90px}
+  .plama.p2{width:420px;height:420px;background:var(--mieta);bottom:-170px;right:-110px;animation-delay:-5s}
+  .plama.p3{width:260px;height:260px;background:var(--fiolet);top:30%;right:18%;opacity:.25;animation-delay:-9s}
+  @keyframes plywanie{to{transform:translate(50px,30px) scale(1.15)}}
+  .etykieta{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:999px;background:#fff;color:var(--fiolet);font-weight:700;font-size:.88rem;box-shadow:0 4px 14px rgba(109,74,255,.15);margin-bottom:1.4rem}
+  .etykieta i{width:8px;height:8px;border-radius:50%;background:var(--mieta);box-shadow:0 0 0 0 rgba(46,211,183,.6);animation:puls 1.8s infinite}
+  @keyframes puls{70%{box-shadow:0 0 0 9px rgba(46,211,183,0)}100%{box-shadow:0 0 0 0 rgba(46,211,183,0)}}
+  .hero h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.04;color:var(--granat);letter-spacing:-2px;font-weight:800;margin-bottom:1.1rem}
+  .hero p{max-width:640px;margin:0 auto 2rem;font-size:1.18rem}
+  .hero .akcje{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+  /* powiadomienia „na żywo” */
+  .powiadomienia{position:relative;height:84px;max-width:420px;margin:3rem auto 0}
+  .powiadomienie{position:absolute;inset:0;display:flex;align-items:center;gap:.9rem;text-align:left;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid #ece7ff;border-radius:20px;padding:.9rem 1.1rem;box-shadow:0 14px 34px rgba(29,22,64,.09);opacity:0;transform:translateY(14px) scale(.97);transition:.5s}
+  .powiadomienie.aktywne{opacity:1;transform:none}
+  .powiadomienie .ik{flex-shrink:0;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem}
+  .powiadomienie b{display:block;color:var(--granat);font-size:.95rem}
+  .powiadomienie small{color:var(--szary)}
+  .podpis{font-size:.8rem;color:var(--szary);margin-top:.6rem}
+
+  /* ---------- Sekcje ---------- */
+  section{padding:5rem 0}
+  .tytul-sekcji{text-align:center;margin-bottom:2.8rem}
+  .tytul-sekcji .nad{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--fiolet);margin-bottom:.5rem}
+  .tytul-sekcji h2{font-size:clamp(1.9rem,4.2vw,2.8rem);color:var(--granat);letter-spacing:-1px;line-height:1.15;margin-bottom:.6rem}
+  .tytul-sekcji p{max-width:600px;margin-inline:auto}
+
+  /* ---------- BENTO ---------- */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kafel{position:relative;background:var(--karta);border-radius:var(--promien);padding:1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;overflow:hidden;transition:transform .25s,box-shadow .25s;text-decoration:none;display:flex;flex-direction:column}
+  .kafel:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,22,64,.12)}
+  .kafel::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--akcent,var(--fiolet))}
+  .kafel .ikona{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--tlo-ik,#efeaff);margin-bottom:1rem}
+  .kafel h3{color:var(--granat);font-size:1.25rem;letter-spacing:-.3px;margin-bottom:.35rem}
+  .kafel p{font-size:.97rem}
+  .kafel .dalej{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--akcent,var(--fiolet));font-size:.92rem}
+  .k-auto{grid-column:span 2;grid-row:span 2;--akcent:var(--fiolet);--tlo-ik:#efeaff}
+  .k-social{grid-row:span 2;--akcent:var(--roz);--tlo-ik:#ffe6ee;background:linear-gradient(180deg,#fff 0%,#fff3f7 100%)}
+  .k-www{--akcent:var(--pomarancz);--tlo-ik:#fff2dc}
+  .k-apps{--akcent:var(--mieta);--tlo-ik:#dcfaf4}
+
+  /* mini przepływ w kafelku automatyzacji */
+  .przeplyw{margin:1.4rem 0 1rem;display:flex;align-items:center;gap:0;background:#f7f5ff;border-radius:18px;padding:1rem}
+  .wezel{flex-shrink:0;background:#fff;border-radius:14px;padding:.55rem .8rem;font-weight:700;font-size:.85rem;color:var(--granat);box-shadow:0 4px 12px rgba(29,22,64,.07);white-space:nowrap}
+  .linia{flex:1;height:2px;min-width:18px;background:repeating-linear-gradient(90deg,#cfc6ff 0 6px,transparent 6px 12px);position:relative}
+  .linia::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--roz);box-shadow:0 0 10px var(--roz);animation:biegnij 2.2s linear infinite}
+  .linia.l2::after{animation-delay:1.1s;background:var(--mieta);box-shadow:0 0 10px var(--mieta)}
+  @keyframes biegnij{from{left:0}to{left:calc(100% - 10px)}}
+  .pigulki{display:flex;flex-wrap:wrap;gap:.45rem}
+  .pigulki span{background:#f3f0ff;color:var(--granat);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;font-weight:600}
+
+  /* mini telefon w kafelku social */
+  .mini-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:1.2rem 0 .4rem}
+  .mini-feed span{aspect-ratio:1;border-radius:8px}
+  /* mini przeglądarka */
+  .mini-www{margin-top:1rem;border-radius:12px;border:1px solid #f3e6cc;overflow:hidden;background:#fff}
+  .mini-www .pasek{height:14px;background:#fff2dc;display:flex;gap:4px;align-items:center;padding-left:6px}
+  .mini-www .pasek i{width:5px;height:5px;border-radius:50%;background:var(--pomarancz)}
+  .mini-www .tresc{padding:8px;display:grid;gap:5px}
+  .mini-www .tresc span{height:7px;border-radius:4px;background:#f1eef9}
+  .mini-www .tresc span:first-child{width:60%;background:var(--pomarancz)}
+  /* mini wykres */
+  .mini-wykres{margin-top:1rem;height:58px;display:flex;align-items:flex-end;gap:6px}
+  .mini-wykres span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--mieta),#9ef0df);animation:slupek 2.4s ease-in-out infinite alternate}
+  .mini-wykres span:nth-child(2){animation-delay:-.6s}.mini-wykres span:nth-child(3){animation-delay:-1.2s}.mini-wykres span:nth-child(4){animation-delay:-1.8s}.mini-wykres span:nth-child(5){animation-delay:-.3s}
+  @keyframes slupek{from{height:30%}to{height:100%}}
+
+  /* kalkulator */
+  .kalkulator{grid-column:1/-1;background:var(--granat);color:#d9d4f5;border-radius:var(--promien);padding:2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;position:relative;overflow:hidden}
+  .kalkulator::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--fiolet);filter:blur(90px);opacity:.45;right:-60px;top:-80px}
+  .kalkulator > *{position:relative;z-index:1}
+  .kalkulator h3{color:#fff;font-size:1.35rem;margin-bottom:.4rem;letter-spacing:-.3px}
+  .kalkulator input[type=range]{width:100%;margin:1.2rem 0 .4rem;accent-color:var(--roz);height:6px}
+  .kalkulator .wartosc{color:#fff;font-weight:700}
+  .wynik{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.4rem}
+  .wynik .duza{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;line-height:1.05;letter-spacing:-1px}
+  .wynik small{display:block;font-size:.78rem;opacity:.65;margin-top:.6rem}
+
+  /* ---------- SOCIAL MEDIA ---------- */
+  .social{background:linear-gradient(180deg,var(--tlo),#fff0f5 40%,var(--tlo))}
+  .social-uklad{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  .social h2{font-size:clamp(1.9rem,4.2vw,2.8rem);color:var(--granat);letter-spacing:-1px;line-height:1.15;margin:.4rem 0 1rem}
+  .social .nad{font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--roz)}
+  .platformy{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
+  .platformy span{background:#fff;border:1px solid #ffd6e3;border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.88rem;color:var(--granat)}
+  .lista-social{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.8rem}
+  .lista-social li{background:#fff;border-radius:16px;padding:.9rem 1rem;box-shadow:0 6px 18px rgba(29,22,64,.05)}
+  .lista-social b{display:block;color:var(--granat)}
+  .lista-social small{color:var(--szary)}
+  .telefon{width:min(320px,100%);margin-inline:auto;background:var(--granat);border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(29,22,64,.25);transform:rotate(3deg);transition:transform .4s}
+  .telefon:hover{transform:rotate(0) scale(1.02)}
+  .ekran{background:#fff;border-radius:32px;overflow:hidden;padding:14px}
+  .profil{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+  .awatar{width:44px;height:44px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;color:#fff;font-weight:800}
+  .profil b{color:var(--granat);display:block;font-size:.9rem}.profil small{color:var(--szary);font-size:.75rem}
+  .siatka-postow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .post{aspect-ratio:1;border-radius:8px;position:relative;display:flex;align-items:flex-end;padding:5px;font-size:.62rem;font-weight:800;color:#fff;line-height:1.15;border:0;font-family:inherit;text-align:left;cursor:pointer}
+  .post .serce{position:absolute;top:4px;right:5px;font-size:.62rem;background:rgba(0,0,0,.25);border-radius:99px;padding:0 5px}
+  .post.polubiony .serce{background:var(--roz)}
+  .plan{margin-top:.8rem;background:#f7f5ff;border-radius:14px;padding:.6rem .8rem;font-size:.78rem;color:var(--granat);display:flex;justify-content:space-between}
+
+  /* ---------- REALIZACJE ---------- */
+  .realizacje{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .realizacja{background:#fff;border-radius:var(--promien);padding:1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;transition:transform .25s}
+  .realizacja:hover{transform:translateY(-5px)}
+  .realizacja .tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:.2rem .7rem;margin-bottom:.8rem}
+  .realizacja h3{color:var(--granat);font-size:1.15rem;margin-bottom:.4rem;letter-spacing:-.2px}
+  .realizacja.pusta{border:2px dashed #ddd5ff;background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;color:var(--szary)}
+  .narzedzia{margin-top:2.2rem;text-align:center}
+  .narzedzia p{font-weight:700;color:var(--granat);margin-bottom:.8rem}
+  .narzedzia .pigulki{justify-content:center}
+  .narzedzia .pigulki span{background:#fff;border:1px solid #ece7ff}
+
+  /* ---------- JAK PRACUJEMY ---------- */
+  .jak{background:var(--granat);color:#d9d4f5;position:relative;overflow:hidden}
+  .jak .tytul-sekcji h2{color:#fff}
+  .kroki{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:krok;position:relative}
+  .kroki li{counter-increment:krok;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--promien);padding:1.6rem;transition:.3s}
+  .kroki li:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+  .kroki li::before{content:counter(krok);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-weight:800;font-size:1.3rem;color:var(--granat);background:linear-gradient(135deg,var(--pomarancz),var(--roz));margin-bottom:1rem}
+  .kroki h3{color:#fff;margin-bottom:.4rem}
+
+  /* ---------- DLACZEGO ---------- */
+  .powody{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .powody li{display:flex;gap:1rem;align-items:flex-start;background:#fff;padding:1.4rem;border-radius:var(--promien);box-shadow:0 6px 20px rgba(29,22,64,.06)}
+  .powody .znak{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mieta);color:#fff;font-weight:800}
+  .powody strong{color:var(--granat);display:block}
+
+  /* ---------- KONTAKT ---------- */
+  .pudelko{text-align:center;padding:4rem 2rem;border-radius:32px;color:#fff;background:linear-gradient(120deg,var(--fiolet),var(--roz) 60%,var(--pomarancz));box-shadow:0 20px 45px rgba(109,74,255,.3);position:relative;overflow:hidden}
+  .pudelko h2{font-size:clamp(1.9rem,4.2vw,2.8rem);letter-spacing:-1px;margin-bottom:.8rem}
+  .pudelko p{max-width:560px;margin:0 auto 2rem;font-size:1.12rem}
+  .pudelko .akcje{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .pudelko .przycisk--obrys{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+  .stopka{text-align:center;padding:2rem 0;font-size:.92rem;color:var(--szary)}
+
+  /* ---------- Pojawianie się przy przewijaniu ---------- */
+  .js .pokaz{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .js .pokaz.widac{opacity:1;transform:none}
+
+  /* ---------- Tablet / telefon ---------- */
+  @media (max-width:900px){
+    .bento{grid-template-columns:1fr 1fr}
+    .k-auto{grid-column:span 2;grid-row:auto}
+    .k-social{grid-row:span 2}
+    .kalkulator,.social-uklad{grid-template-columns:1fr}
+    .realizacje,.kroki{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:600px){
+    .bento,.realizacje,.kroki,.lista-social{grid-template-columns:1fr}
+    .k-auto{grid-column:auto}.k-social{grid-row:auto}
+    .hero{padding:4rem 0 3rem}section{padding:3.5rem 0}
+    .pudelko{padding:3rem 1.3rem}
+    .przeplyw .wezel{font-size:.75rem;padding:.45rem .55rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .js .pokaz{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <div class="logo"><span>Samo Się AI</span> ⚡</div>
-    <div><a href="#uslugi">Usługi</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a href="https://instagram.com/samosie.ai" target="_blank">📸 @samosie.ai</a></div>
-  </nav>
 
-  <header>
-    <div class="blob">🤖</div>
-    <span class="tag">✨ Automatyzacje AI dla firm</span>
-    <h1>Twoja firma.<br><span class="hl">Mniej klikania.</span><br><span class="under">Więcej czasu.</span></h1>
-    <p>Cześć! Pomożemy Ci usprawnić Twój biznes, żeby nudne, powtarzalne rzeczy działy się same.</p>
-    <a class="btn" href="#kontakt">Odzyskaj swój czas →</a>
-  </header>
+<header class="naglowek">
+  <div class="kontener">
+    <a href="#" class="logo">Samo <span class="gradient-tekst">Się</span> AI</a>
+    <nav class="menu" aria-label="Menu główne">
+      <ul>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#social-media">Social Media</a></li>
+        <li><a href="#realizacje">Realizacje</a></li>
+        <li><a href="#jak-pracujemy">Jak pracujemy</a></li>
+      </ul>
+    </nav>
+    <a href="#kontakt" class="przycisk przycisk--maly">Bezpłatna konsultacja</a>
+  </div>
+</header>
 
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="plama p1"></div><div class="plama p2"></div><div class="plama p3"></div>
+    <div class="kontener">
+      <span class="etykieta"><i></i> Automatyzacje AI · Social Media · Strony · Programy</span>
+      <h1>Praca, która<br><span class="gradient-tekst">robi się sama</span></h1>
+      <p>Budujemy automatyzacje AI, strony internetowe i programy szyte na miarę, a do tego prowadzimy Twoje social media. Ty zajmujesz się firmą, a resztą zajmujemy się my.</p>
+      <div class="akcje">
+        <a href="#kontakt" class="przycisk">Porozmawiajmy o Twojej firmie</a>
+        <a href="#kalkulator" class="przycisk przycisk--obrys">Policz, ile zyskasz →</a>
+      </div>
+
+      <div class="powiadomienia" id="powiadomienia" aria-live="polite">
+        <div class="powiadomienie"><span class="ik" style="background:#efeaff">🤖</span><div><b>AI odpowiedziało na maila klienta</b><small>w 12 sekund, o 23:40</small></div></div>
+        <div class="powiadomienie"><span class="ik" style="background:#fff2dc">🧾</span><div><b>Faktura trafiła do księgowej</b><small>bez ręcznego przepisywania</small></div></div>
+        <div class="powiadomienie"><span class="ik" style="background:#ffe6ee">📱</span><div><b>Rolka zaplanowana na Instagram</b><small>publikacja dziś o 18:00</small></div></div>
+        <div class="powiadomienie"><span class="ik" style="background:#dcfaf4">📊</span><div><b>Raport tygodniowy gotowy</b><small>wysłany do zespołu w pon. o 8:00</small></div></div>
+      </div>
+      <div class="podpis">Tak może wyglądać zwykły dzień w Twojej firmie</div>
+    </div>
+  </section>
+
+  <!-- USŁUGI – BENTO -->
   <section id="uslugi">
-    <h2>Co robimy?</h2>
-    <div class="cards">
-      <div class="card"><div class="ico">🔍</div><h3>Szukamy złodziei czasu</h3><p>Sprawdzamy, co w Twojej firmie robicie ręcznie, a mogłoby się robić samo.</p></div>
-      <div class="card"><div class="ico">🤖</div><h3>Budujemy automaty z AI</h3><p>Odpowiedzi na maile, faktury, raporty, posty. Twój cyfrowy pomocnik pracuje 24/7.</p></div>
-      <div class="card"><div class="ico">🚀</div><h3>Usprawniamy pracę zespołu</h3><p>Mniej chaosu, mniej „kto to miał zrobić?”, więcej płynnej roboty.</p></div>
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <span class="nad">Co robimy</span>
+        <h2>Cztery usługi, jeden zespół</h2>
+        <p>Wszystko ze sobą połączone: strona zbiera klientów, automaty ich obsługują, a social media ich przyciągają.</p>
+      </header>
+
+      <div class="bento">
+        <a href="#kontakt" class="kafel k-auto pokaz">
+          <span class="ikona">⚡</span>
+          <h3>Automatyzacje AI</h3>
+          <p>Zamieniamy powtarzalne zadania w procesy, które dzieją się same: od maila, przez dokumenty, po raport.</p>
+          <div class="przeplyw" aria-hidden="true">
+            <span class="wezel">📩 Mail</span><span class="linia"></span>
+            <span class="wezel">🤖 AI</span><span class="linia l2"></span>
+            <span class="wezel">✅ Załatwione</span>
+          </div>
+          <div class="pigulki"><span>📬 Poczta, która się sortuje</span><span>🧾 Faktury i dokumenty</span><span>💬 Asystent dla klientów 24/7</span><span>📊 Raporty bez wysiłku</span></div>
+          <span class="dalej">Zautomatyzuj swoją firmę →</span>
+        </a>
+
+        <a href="#social-media" class="kafel k-social pokaz">
+          <span class="ikona">📱</span>
+          <h3>Social Media</h3>
+          <p>Prowadzimy Instagram, Facebook, LinkedIn i TikTok: strategia, treści, rolki i publikacja.</p>
+          <div class="mini-feed" aria-hidden="true">
+            <span style="background:var(--roz)"></span><span style="background:var(--pomarancz)"></span><span style="background:var(--fiolet)"></span>
+            <span style="background:var(--mieta)"></span><span style="background:linear-gradient(135deg,var(--fiolet),var(--roz))"></span><span style="background:#ffd6e3"></span>
+          </div>
+          <span class="dalej">Zobacz, jak działamy ↓</span>
+        </a>
+
+        <a href="#kontakt" class="kafel k-www pokaz">
+          <span class="ikona">🌐</span>
+          <h3>Strony WWW</h3>
+          <p>Szybkie, nowoczesne i świetnie działające na telefonie.</p>
+          <div class="mini-www" aria-hidden="true"><div class="pasek"><i></i><i></i><i></i></div><div class="tresc"><span></span><span></span><span></span></div></div>
+        </a>
+
+        <a href="#kontakt" class="kafel k-apps pokaz">
+          <span class="ikona">🧩</span>
+          <h3>Programy dla firm</h3>
+          <p>Narzędzia szyte na miarę: magazyn, grafik, panel klienta.</p>
+          <div class="mini-wykres" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </a>
+
+        <div class="kalkulator pokaz" id="kalkulator">
+          <div>
+            <h3>Ile czasu możesz odzyskać?</h3>
+            <p>Przesuń suwak: ile godzin tygodniowo Twój zespół spędza na powtarzalnych zadaniach (przepisywanie danych, maile, raporty)?</p>
+            <input type="range" min="1" max="40" value="10" id="godziny" aria-label="Godziny tygodniowo">
+            <div><span class="wartosc" id="godzinyW">10 h</span> tygodniowo</div>
+          </div>
+          <div class="wynik">
+            <div>Rocznie możesz odzyskać nawet</div>
+            <div class="duza gradient-tekst"><span id="wynikH">364</span> h</div>
+            <div>czyli ok. <b class="wartosc" id="wynikZl">29 120 zł</b> wartości pracy</div>
+            <small>Szacunek: automatyzujemy ok. 70% takich zadań, godzina pracy = 80 zł.</small>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Jak to wygląda?</h2>
-    <div class="before-after">
-      <div class="ba before"><h3>😩 Przed</h3><ul><li>Przepisywanie danych do tabelek</li><li>Te same odpowiedzi na maile w kółko</li><li>Godziny na raporty</li></ul></div>
-      <div class="ba after"><h3>😎 Po</h3><ul><li>Dane same lądują tam, gdzie trzeba</li><li>AI przygotowuje odpowiedzi za Ciebie</li><li>Raport gotowy, zanim zrobisz kawę</li></ul></div>
+  <!-- SOCIAL MEDIA -->
+  <section id="social-media" class="social">
+    <div class="kontener social-uklad">
+      <div class="pokaz">
+        <span class="nad">Social Media</span>
+        <h2>Twoje profile prowadzą się <span class="gradient-tekst">(prawie) same</span></h2>
+        <p>Łączymy kreatywność z AI. Planujemy, tworzymy i publikujemy treści, które pasują do Twojej marki, a Ty co miesiąc dostajesz jasny raport wyników.</p>
+        <div class="platformy"><span>Instagram</span><span>Facebook</span><span>LinkedIn</span><span>TikTok</span></div>
+        <ul class="lista-social">
+          <li><b>🗓️ Strategia i plan</b><small>kalendarz treści na cały miesiąc</small></li>
+          <li><b>🎬 Rolki i grafiki</b><small>tworzone szybciej dzięki AI</small></li>
+          <li><b>🚀 Publikacja</b><small>w najlepszych godzinach</small></li>
+          <li><b>📈 Raport wyników</b><small>co działa i co dalej</small></li>
+        </ul>
+        <a href="#kontakt" class="przycisk">Chcę lepsze social media</a>
+      </div>
+      <div class="pokaz">
+        <div class="telefon">
+          <div class="ekran">
+            <div class="profil"><span class="awatar">S</span><div><b>@twojafirma</b><small>przykładowy feed · kliknij ♥</small></div></div>
+            <div class="siatka-postow" id="posty">
+              <button class="post" style="background:var(--roz)"><span class="serce">♥ 128</span>3 automaty na start</button>
+              <button class="post" style="background:var(--fiolet)"><span class="serce">♥ 94</span>Kulisy wdrożenia</button>
+              <button class="post" style="background:var(--pomarancz)"><span class="serce">♥ 211</span>AI w małej firmie?</button>
+              <button class="post" style="background:var(--mieta)"><span class="serce">♥ 76</span>Przed / Po</button>
+              <button class="post" style="background:linear-gradient(135deg,var(--fiolet),var(--roz))"><span class="serce">♥ 163</span>5 błędów na IG</button>
+              <button class="post" style="background:var(--granat)"><span class="serce">♥ 142</span>Poznaj nas</button>
+            </div>
+            <div class="plan"><span>🗓️ Zaplanowane w tym miesiącu</span><b>12 postów</b></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="o-nas">
-    <div class="about">
-      <h2>Kim jesteśmy?</h2>
-      <p>Jesteśmy Samo Się AI. Uwielbiamy, kiedy rzeczy działają gładko i nikt nie traci czasu na nudną robotę.</p>
-      <p>Tłumaczymy technologię po ludzku i dopasowujemy rozwiązania do Twojej firmy, a nie odwrotnie.</p>
+  <!-- REALIZACJE -->
+  <section id="realizacje">
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <span class="nad">Realizacje</span>
+        <h2>Doświadczenie, które widać</h2>
+        <p>Nie obiecujemy, tylko pokazujemy. Oto, co już zbudowaliśmy.</p>
+      </header>
+      <div class="realizacje">
+        <!-- TODO: zapytać klienta o zgodę na pokazanie realizacji i dopisać wynik (np. ile czasu oszczędza) -->
+        <article class="realizacja pokaz">
+          <span class="tag" style="background:#dcfaf4;color:#0f8a74">🧩 Program dla firmy</span>
+          <h3>Magazyn implantów dla gabinetu stomatologicznego</h3>
+          <p>Prosty program do ewidencji implantów i łączników, który zastępuje ręczne listy i arkusze.</p>
+        </article>
+        <article class="realizacja pokaz">
+          <span class="tag" style="background:#fff2dc;color:#a86a00">🌐 Strona WWW</span>
+          <h3>Strona Samo Się AI</h3>
+          <p>Ta strona: zaprojektowana i zbudowana przez nas, z interaktywnymi elementami i kalkulatorem.</p>
+        </article>
+        <article class="realizacja pusta pokaz">
+          <div><div style="font-size:2rem">✨</div><b style="color:var(--granat)">Tu może być Twoja firma</b><p>Kolejne case study już wkrótce</p></div>
+        </article>
+      </div>
+      <!-- TODO: zostawić tylko narzędzia, których naprawdę używamy -->
+      <div class="narzedzia pokaz">
+        <p>Pracujemy m.in. z:</p>
+        <div class="pigulki"><span>ChatGPT</span><span>Claude</span><span>Make</span><span>n8n</span><span>Zapier</span><span>Google Workspace</span><span>Meta Business Suite</span></div>
+      </div>
     </div>
   </section>
 
-  <section id="kontakt" class="contact">
-    <h2>Pogadajmy! 👋</h2>
-    <div class="links">
-      <a class="mail" href="mailto:kontakt@twojadomena.pl">✉️ kontakt@twojadomena.pl</a>
-      <a class="ig" href="https://instagram.com/samosie.ai" target="_blank">📸 @samosie.ai</a>
+  <!-- JAK PRACUJEMY -->
+  <section id="jak-pracujemy" class="jak">
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <h2>Jak pracujemy</h2>
+        <p>Prosto, krok po kroku, bez technicznego żargonu.</p>
+      </header>
+      <ol class="kroki">
+        <li class="pokaz"><h3>Rozmowa</h3><p>Poznajemy Twoją firmę i sprawdzamy, co zabiera najwięcej czasu.</p></li>
+        <li class="pokaz"><h3>Plan</h3><p>Pokazujemy, co da się zautomatyzować i ile to da, zanim cokolwiek zbudujemy.</p></li>
+        <li class="pokaz"><h3>Wdrożenie</h3><p>Budujemy automaty, stronę, program lub plan social mediów i uruchamiamy je w Twoich narzędziach.</p></li>
+        <li class="pokaz"><h3>Opieka</h3><p>Uczymy zespół, mierzymy efekty i ulepszamy rozwiązania, gdy firma rośnie.</p></li>
+      </ol>
     </div>
   </section>
 
-  <footer>© 2026 Samo Się AI · <a href="https://instagram.com/samosie.ai" target="_blank" style="color:inherit">@samosie.ai</a></footer>
-</div>
+  <!-- DLACZEGO -->
+  <section id="dlaczego">
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <h2>Dlaczego Samo Się?</h2>
+        <p>Bo wierzymy, że technologia ma ułatwiać życie, a nie je komplikować.</p>
+      </header>
+      <ul class="powody">
+        <li class="pokaz"><span class="znak">✓</span><div><strong>Oszczędność czasu</strong>Odzyskujesz godziny, które dziś znikają na powtarzalnych zadaniach.</div></li>
+        <li class="pokaz"><span class="znak">✓</span><div><strong>Mówimy po ludzku</strong>Wyjaśniamy wszystko prosto, więc nie musisz znać się na technologii.</div></li>
+        <li class="pokaz"><span class="znak">✓</span><div><strong>Wszystko w jednym miejscu</strong>Automaty, strona, programy i social media od jednego zespołu.</div></li>
+        <li class="pokaz"><span class="znak">✓</span><div><strong>Mniej błędów</strong>Automat się nie męczy i nie robi literówek przy przepisywaniu danych.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="kontener">
+      <div class="pudelko pokaz">
+        <h2>Niech praca zrobi się sama</h2>
+        <p>Napisz, co zabiera Ci najwięcej czasu. Na bezpłatnej konsultacji pokażemy, co da się zautomatyzować.</p>
+        <!-- TODO: wpisać prawdziwy adres e-mail -->
+        <div class="akcje">
+          <a href="mailto:kontakt@twojadomena.pl" class="przycisk przycisk--jasny">✉️ Napisz do nas</a>
+          <a href="https://instagram.com/samosie.ai" target="_blank" rel="noopener" class="przycisk przycisk--obrys">📸 @samosie.ai</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="stopka">
+  <div class="kontener"><p>© 2026 Samo Się AI · Automatyzacje AI · Social Media · Strony WWW · Programy dla firm</p></div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  // Pojawianie się elementów przy przewijaniu
+  const elementy = document.querySelectorAll('.pokaz');
+  if ('IntersectionObserver' in window) {
+    const obserwator = new IntersectionObserver(wpisy => {
+      wpisy.forEach(w => { if (w.isIntersecting) { w.target.classList.add('widac'); obserwator.unobserve(w.target); } });
+    }, { threshold: 0.12 });
+    elementy.forEach(el => obserwator.observe(el));
+  } else {
+    elementy.forEach(el => el.classList.add('widac'));
+  }
+  // zabezpieczenie: po 2,5 s pokaż wszystko, gdyby coś nie zadziałało
+  setTimeout(() => elementy.forEach(el => el.classList.add('widac')), 2500);
+
+  // Powiadomienia w hero
+  const pow = document.querySelectorAll('.powiadomienie');
+  let nr = 0;
+  pow[0].classList.add('aktywne');
+  setInterval(() => {
+    pow[nr].classList.remove('aktywne');
+    nr = (nr + 1) % pow.length;
+    pow[nr].classList.add('aktywne');
+  }, 2600);
+
+  // Kalkulator oszczędności
+  const suwak = document.getElementById('godziny');
+  function przelicz() {
+    const h = +suwak.value;
+    const rocznie = Math.round(h * 52 * 0.7);
+    document.getElementById('godzinyW').textContent = h + ' h';
+    document.getElementById('wynikH').textContent = rocznie.toLocaleString('pl-PL');
+    document.getElementById('wynikZl').textContent = (rocznie * 80).toLocaleString('pl-PL') + ' zł';
+  }
+  suwak.addEventListener('input', przelicz);
+  przelicz();
+
+  // Serduszka w podglądzie feedu
+  document.querySelectorAll('#posty .post').forEach(p => p.addEventListener('click', () => {
+    const s = p.querySelector('.serce');
+    const n = parseInt(s.textContent.replace(/\D/g, ''), 10);
+    const polubiony = p.classList.toggle('polubiony');
+    s.textContent = '♥ ' + (polubiony ? n + 1 : n - 1);
+  }));
+
+  // Delikatne przechylanie kafelków za myszką
+  if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.kafel').forEach(k => {
+      k.addEventListener('mousemove', e => {
+        const r = k.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        k.style.transform = `translateY(-6px) perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      });
+      k.addEventListener('mouseleave', () => k.style.transform = '');
+    });
+  }
+</script>
 </body>
 </html>
