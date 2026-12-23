@@ -151,6 +151,41 @@
   .narzedzia .pigulki{justify-content:center}
   .narzedzia .pigulki span{background:#fff;border:1px solid #ece7ff}
 
+  /* ---------- CENNIK ---------- */
+  .cennik{background:linear-gradient(180deg,var(--tlo),#f3efff 50%,var(--tlo))}
+  .pakiety{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .pakiet{position:relative;background:#fff;border-radius:var(--promien);padding:2rem 1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;overflow:hidden}
+  .pakiet:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,22,64,.12)}
+  .pakiet::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--akcent)}
+  .p-standard{--akcent:var(--mieta)}
+  .p-premium{--akcent:var(--gradient);border:2px solid var(--fiolet);box-shadow:0 20px 45px rgba(109,74,255,.18)}
+  .p-ultra{--akcent:var(--granat);background:var(--granat);color:#d9d4f5;border-color:var(--granat)}
+  .p-ultra::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--roz);filter:blur(90px);opacity:.35;right:-80px;top:-80px}
+  .p-ultra > *{position:relative;z-index:1}
+  .pakiet .wyroznienie{position:absolute;top:1.1rem;right:1.1rem;background:var(--gradient);color:#fff;font-size:.75rem;font-weight:800;border-radius:999px;padding:.25rem .75rem}
+  .pakiet h3{color:var(--granat);font-size:1.4rem;letter-spacing:-.3px}
+  .p-ultra h3,.pakiet.p-ultra .cena b{color:#fff}
+  .pakiet .opis{font-size:.95rem;margin:.3rem 0 1.2rem;min-height:3em}
+  .pakiet .cena{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid #f0ecff}
+  .p-ultra .cena{border-color:rgba(255,255,255,.14)}
+  .pakiet .cena small{font-size:.95rem;font-weight:600}
+  .pakiet .cena b{font-size:2.4rem;font-weight:800;letter-spacing:-1px;color:var(--granat)}
+  .pakiet .cena span{font-size:.9rem;color:var(--szary)}
+  .p-ultra .cena span{color:#b4add6}
+  .pakiet ul{list-style:none;display:grid;gap:.6rem;margin-bottom:1.8rem;font-size:.95rem}
+  .pakiet li{display:flex;gap:.6rem;align-items:flex-start}
+  .pakiet li::before{content:"✓";flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dcfaf4;color:#0f8a74;font-weight:800;font-size:.75rem;margin-top:.1rem}
+  .p-ultra li::before{background:rgba(255,255,255,.12);color:var(--pomarancz)}
+  .pakiet li.wszystko{font-weight:700;color:var(--granat)}
+  .p-ultra li.wszystko{color:#fff}
+  .pakiet .przycisk{margin-top:auto;text-align:center}
+  .dodatki{margin-top:2rem;background:#fff;border-radius:var(--promien);padding:1.6rem;border:2px dashed #ddd5ff;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+  .dodatki h3{color:var(--granat);font-size:1.15rem}
+  .dodatki ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+  .dodatki li{background:#f3f0ff;color:var(--granat);border-radius:999px;padding:.4rem .9rem;font-size:.9rem}
+  .dodatki li b{color:var(--fiolet)}
+  .uwaga-cennik{text-align:center;font-size:.88rem;color:var(--szary);margin-top:1.2rem}
+
   /* ---------- JAK PRACUJEMY ---------- */
   .jak{background:var(--granat);color:#d9d4f5;position:relative;overflow:hidden}
   .jak .tytul-sekcji h2{color:#fff}
@@ -185,6 +220,9 @@
     .k-social{grid-row:span 2}
     .kalkulator,.social-uklad{grid-template-columns:1fr}
     .realizacje,.kroki{grid-template-columns:1fr 1fr}
+    .pakiety{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+    .pakiet .opis{min-height:0}
+    .dodatki{grid-template-columns:1fr}
     .menu{display:none}
   }
   @media (max-width:600px){
@@ -211,6 +249,7 @@
         <li><a href="#uslugi">Usługi</a></li>
         <li><a href="#social-media">Social Media</a></li>
         <li><a href="#realizacje">Realizacje</a></li>
+        <li><a href="#cennik">Cennik</a></li>
         <li><a href="#jak-pracujemy">Jak pracujemy</a></li>
       </ul>
     </nav>
@@ -377,6 +416,82 @@
         <p>Pracujemy m.in. z:</p>
         <div class="pigulki"><span>ChatGPT</span><span>Claude</span><span>Make</span><span>n8n</span><span>Zapier</span><span>Google Workspace</span><span>Meta Business Suite</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- CENNIK -->
+  <section id="cennik" class="cennik">
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <span class="nad">Cennik</span>
+        <h2>Strony internetowe: <span class="gradient-tekst">wybierz pakiet</span></h2>
+        <p>Od prostej wizytówki po stronę, która sama obsługuje klientów. Każdą stronę robimy tak, żeby świetnie działała na telefonie.</p>
+      </header>
+
+      <div class="pakiety">
+        <article class="pakiet p-standard pokaz">
+          <h3>Standard</h3>
+          <p class="opis">Prosta strona, która wygląda profesjonalnie.</p>
+          <div class="cena"><small>od</small> <b>1 000 zł</b> <span>netto</span></div>
+          <ul>
+            <li>Strona-wizytówka na jednej przewijanej stronie (do 5 sekcji, np. powitanie, oferta, o nas, galeria, kontakt)</li>
+            <li>Działa na telefonie, tablecie i komputerze</li>
+            <li>Kolory i logo Twojej firmy</li>
+            <li>Formularz kontaktowy, mapa dojazdu, linki do social mediów</li>
+            <li>Podstawowe SEO: tytuł, opis, zgłoszenie do Google</li>
+            <li>Podpięcie domeny i certyfikat SSL (kłódka)</li>
+            <li>1 runda poprawek</li>
+            <li>Gotowa w ok. 7 dni roboczych</li>
+          </ul>
+          <a href="#kontakt" class="przycisk przycisk--obrys">Zapytaj o wycenę</a>
+        </article>
+
+        <article class="pakiet p-premium pokaz">
+          <span class="wyroznienie">⭐ Najczęściej wybierany</span>
+          <h3>Premium</h3>
+          <p class="opis">Pełna strona firmowa, która przyciąga klientów z Google.</p>
+          <div class="cena"><small>od</small> <b>2 500 zł</b> <span>netto</span></div>
+          <ul>
+            <li class="wszystko">Wszystko ze Standard, a do tego:</li>
+            <li>Do 6 podstron (np. o nas, oferta, cennik, realizacje, aktualności, kontakt)</li>
+            <li>Indywidualny projekt graficzny, bez gotowego szablonu</li>
+            <li>Teksty napisane przez nas, pod klienta i pod Google</li>
+            <li>Rozszerzone SEO: wizytówka Google, Search Console, mapa strony</li>
+            <li>Statystyki odwiedzin i baner cookies zgodny z RODO</li>
+            <li>Możliwość samodzielnej edycji treści</li>
+            <li>2 rundy poprawek</li>
+            <li>Gotowa w ok. 14 dni roboczych</li>
+          </ul>
+          <a href="#kontakt" class="przycisk">Zapytaj o wycenę</a>
+        </article>
+
+        <article class="pakiet p-ultra pokaz">
+          <h3>Ultra</h3>
+          <p class="opis">Strona, która pracuje za Ciebie. Wtedy wszystko robi się samo.</p>
+          <div class="cena"><small>od</small> <b>5 000 zł</b> <span>netto</span></div>
+          <ul>
+            <li class="wszystko">Wszystko z Premium, a do tego:</li>
+            <li>Dowolna liczba podstron i wersje językowe</li>
+            <li>Funkcje na miarę: rezerwacje online, mały sklep lub strefa klienta</li>
+            <li>Asystent AI, który odpowiada klientom 24/7</li>
+            <li>Automatyzacje: zgłoszenie z formularza od razu trafia na Twój e-mail, SMS albo do arkusza, a klient dostaje automatyczną odpowiedź</li>
+            <li>Animacje i dopracowane detale</li>
+            <li>3 miesiące opieki technicznej w cenie</li>
+            <li>Termin ustalamy indywidualnie</li>
+          </ul>
+          <a href="#kontakt" class="przycisk przycisk--jasny">Zapytaj o wycenę</a>
+        </article>
+      </div>
+
+      <div class="dodatki pokaz">
+        <h3>➕ Dodatki</h3>
+        <ul>
+          <li>Opieka techniczna (aktualizacje, kopie zapasowe, drobne zmiany): <b>od 150 zł/mies.</b></li>
+          <li>Dodatkowa podstrona: <b>od 250 zł</b></li>
+          <li>Hosting i domena: <b>według cennika dostawcy</b>, wszystko ustawimy za Ciebie</li>
+        </ul>
+      </div>
+      <p class="uwaga-cennik">Ceny netto, do kwot należy doliczyć 23% VAT. Dokładną wycenę przygotujemy po krótkiej, bezpłatnej rozmowie.</p>
     </div>
   </section>
 
