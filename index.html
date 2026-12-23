@@ -4,261 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Samo Się AI – automatyzacje AI, social media, strony i programy dla firm</title>
-<meta name="description" content="Samo Się AI: automatyzacje AI, prowadzenie social mediów, strony internetowe i programy szyte na miarę. Technologia po ludzku.">
+<meta name="description" content="Samo Się AI: automatyzacje AI, prowadzenie social mediów, strony internetowe od 999 zł i programy szyte na miarę. Technologia po ludzku.">
+<link rel="canonical" href="https://samosie.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Samo Się AI">
+<meta property="og:title" content="Samo Się AI – automatyzacje AI, social media, strony i programy dla firm">
+<meta property="og:description" content="Samo Się AI: automatyzacje AI, prowadzenie social mediów, strony internetowe od 999 zł i programy szyte na miarę. Technologia po ludzku.">
+<meta property="og:url" content="https://samosie.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --fiolet:#6d4aff; --roz:#ff5c8a; --pomarancz:#ffb547; --mieta:#2ed3b7;
-    --granat:#1d1640; --tekst:#3a3556; --szary:#7a7495; --tlo:#fbf9ff; --karta:#fff;
-    --gradient:linear-gradient(90deg,var(--fiolet),var(--roz),var(--pomarancz));
-    --promien:24px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tekst);background:var(--tlo);line-height:1.6;font-size:1.02rem;overflow-x:hidden}
-  a{color:inherit}
-  .kontener{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-  .gradient-tekst{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-  /* ---------- Nagłówek ---------- */
-  .naglowek{position:sticky;top:0;z-index:20;background:rgba(251,249,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ece7ff}
-  .naglowek .kontener{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-  .logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--granat);letter-spacing:-.5px}
-  .menu ul{list-style:none;display:flex;gap:.3rem}
-  .menu a{text-decoration:none;font-weight:600;color:var(--granat);padding:.45rem .8rem;border-radius:999px;font-size:.95rem;transition:.2s}
-  .menu a:hover{background:#efeaff;color:var(--fiolet)}
-
-  /* ---------- Przyciski ---------- */
-  .przycisk{display:inline-block;padding:.9rem 1.7rem;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--fiolet),var(--roz));box-shadow:0 10px 25px rgba(109,74,255,.3);transition:transform .2s,box-shadow .2s;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
-  .przycisk:hover,.przycisk:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(255,92,138,.35)}
-  .przycisk--maly{padding:.55rem 1.1rem;font-size:.9rem}
-  .przycisk--jasny{background:#fff;color:var(--fiolet)}
-  .przycisk--obrys{background:transparent;color:var(--granat);box-shadow:inset 0 0 0 2px #ddd5ff}
-
-  /* ---------- Hero ---------- */
-  .hero{position:relative;padding:5.5rem 0 4rem;text-align:center;overflow:hidden}
-  .plama{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:plywanie 14s ease-in-out infinite alternate}
-  .plama.p1{width:380px;height:380px;background:var(--roz);top:-110px;left:-90px}
-  .plama.p2{width:420px;height:420px;background:var(--mieta);bottom:-170px;right:-110px;animation-delay:-5s}
-  .plama.p3{width:260px;height:260px;background:var(--fiolet);top:30%;right:18%;opacity:.25;animation-delay:-9s}
-  @keyframes plywanie{to{transform:translate(50px,30px) scale(1.15)}}
-  .etykieta{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:999px;background:#fff;color:var(--fiolet);font-weight:700;font-size:.88rem;box-shadow:0 4px 14px rgba(109,74,255,.15);margin-bottom:1.4rem}
-  .etykieta i{width:8px;height:8px;border-radius:50%;background:var(--mieta);box-shadow:0 0 0 0 rgba(46,211,183,.6);animation:puls 1.8s infinite}
-  @keyframes puls{70%{box-shadow:0 0 0 9px rgba(46,211,183,0)}100%{box-shadow:0 0 0 0 rgba(46,211,183,0)}}
-  .hero h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.04;color:var(--granat);letter-spacing:-2px;font-weight:800;margin-bottom:1.1rem}
-  .hero p{max-width:640px;margin:0 auto 2rem;font-size:1.18rem}
-  .hero .akcje{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-
-  /* powiadomienia „na żywo” */
-  .powiadomienia{position:relative;height:84px;max-width:420px;margin:3rem auto 0}
-  .powiadomienie{position:absolute;inset:0;display:flex;align-items:center;gap:.9rem;text-align:left;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid #ece7ff;border-radius:20px;padding:.9rem 1.1rem;box-shadow:0 14px 34px rgba(29,22,64,.09);opacity:0;transform:translateY(14px) scale(.97);transition:.5s}
-  .powiadomienie.aktywne{opacity:1;transform:none}
-  .powiadomienie .ik{flex-shrink:0;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem}
-  .powiadomienie b{display:block;color:var(--granat);font-size:.95rem}
-  .powiadomienie small{color:var(--szary)}
-  .podpis{font-size:.8rem;color:var(--szary);margin-top:.6rem}
-
-  /* ---------- Sekcje ---------- */
-  section{padding:5rem 0}
-  .tytul-sekcji{text-align:center;margin-bottom:2.8rem}
-  .tytul-sekcji .nad{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--fiolet);margin-bottom:.5rem}
-  .tytul-sekcji h2{font-size:clamp(1.9rem,4.2vw,2.8rem);color:var(--granat);letter-spacing:-1px;line-height:1.15;margin-bottom:.6rem}
-  .tytul-sekcji p{max-width:600px;margin-inline:auto}
-
-  /* ---------- BENTO ---------- */
-  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .kafel{position:relative;background:var(--karta);border-radius:var(--promien);padding:1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;overflow:hidden;transition:transform .25s,box-shadow .25s;text-decoration:none;display:flex;flex-direction:column}
-  .kafel:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,22,64,.12)}
-  .kafel::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--akcent,var(--fiolet))}
-  .kafel .ikona{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--tlo-ik,#efeaff);margin-bottom:1rem}
-  .kafel h3{color:var(--granat);font-size:1.25rem;letter-spacing:-.3px;margin-bottom:.35rem}
-  .kafel p{font-size:.97rem}
-  .kafel .dalej{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--akcent,var(--fiolet));font-size:.92rem}
-  .k-auto{grid-column:span 2;grid-row:span 2;--akcent:var(--fiolet);--tlo-ik:#efeaff}
-  .k-social{grid-row:span 2;--akcent:var(--roz);--tlo-ik:#ffe6ee;background:linear-gradient(180deg,#fff 0%,#fff3f7 100%)}
-  .k-www{--akcent:var(--pomarancz);--tlo-ik:#fff2dc}
-  .k-apps{--akcent:var(--mieta);--tlo-ik:#dcfaf4}
-
-  /* mini przepływ w kafelku automatyzacji */
-  .przeplyw{margin:1.4rem 0 1rem;display:flex;align-items:center;gap:0;background:#f7f5ff;border-radius:18px;padding:1rem}
-  .wezel{flex-shrink:0;background:#fff;border-radius:14px;padding:.55rem .8rem;font-weight:700;font-size:.85rem;color:var(--granat);box-shadow:0 4px 12px rgba(29,22,64,.07);white-space:nowrap}
-  .linia{flex:1;height:2px;min-width:18px;background:repeating-linear-gradient(90deg,#cfc6ff 0 6px,transparent 6px 12px);position:relative}
-  .linia::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--roz);box-shadow:0 0 10px var(--roz);animation:biegnij 2.2s linear infinite}
-  .linia.l2::after{animation-delay:1.1s;background:var(--mieta);box-shadow:0 0 10px var(--mieta)}
-  @keyframes biegnij{from{left:0}to{left:calc(100% - 10px)}}
-  .pigulki{display:flex;flex-wrap:wrap;gap:.45rem}
-  .pigulki span{background:#f3f0ff;color:var(--granat);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;font-weight:600}
-
-  /* mini telefon w kafelku social */
-  .mini-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:1.2rem 0 .4rem}
-  .mini-feed span{aspect-ratio:1;border-radius:8px}
-  /* mini przeglądarka */
-  .mini-www{margin-top:1rem;border-radius:12px;border:1px solid #f3e6cc;overflow:hidden;background:#fff}
-  .mini-www .pasek{height:14px;background:#fff2dc;display:flex;gap:4px;align-items:center;padding-left:6px}
-  .mini-www .pasek i{width:5px;height:5px;border-radius:50%;background:var(--pomarancz)}
-  .mini-www .tresc{padding:8px;display:grid;gap:5px}
-  .mini-www .tresc span{height:7px;border-radius:4px;background:#f1eef9}
-  .mini-www .tresc span:first-child{width:60%;background:var(--pomarancz)}
-  /* mini wykres */
-  .mini-wykres{margin-top:1rem;height:58px;display:flex;align-items:flex-end;gap:6px}
-  .mini-wykres span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--mieta),#9ef0df);animation:slupek 2.4s ease-in-out infinite alternate}
-  .mini-wykres span:nth-child(2){animation-delay:-.6s}.mini-wykres span:nth-child(3){animation-delay:-1.2s}.mini-wykres span:nth-child(4){animation-delay:-1.8s}.mini-wykres span:nth-child(5){animation-delay:-.3s}
-  @keyframes slupek{from{height:30%}to{height:100%}}
-
-  /* kalkulator */
-  .kalkulator{grid-column:1/-1;background:var(--granat);color:#d9d4f5;border-radius:var(--promien);padding:2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;position:relative;overflow:hidden}
-  .kalkulator::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--fiolet);filter:blur(90px);opacity:.45;right:-60px;top:-80px}
-  .kalkulator > *{position:relative;z-index:1}
-  .kalkulator h3{color:#fff;font-size:1.35rem;margin-bottom:.4rem;letter-spacing:-.3px}
-  .kalkulator input[type=range]{width:100%;margin:1.2rem 0 .4rem;accent-color:var(--roz);height:6px}
-  .kalkulator .wartosc{color:#fff;font-weight:700}
-  .wynik{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.4rem}
-  .wynik .duza{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;line-height:1.05;letter-spacing:-1px}
-  .wynik small{display:block;font-size:.78rem;opacity:.65;margin-top:.6rem}
-
-  /* ---------- SOCIAL MEDIA ---------- */
-  .social{background:linear-gradient(180deg,var(--tlo),#fff0f5 40%,var(--tlo))}
-  .social-uklad{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
-  .social h2{font-size:clamp(1.9rem,4.2vw,2.8rem);color:var(--granat);letter-spacing:-1px;line-height:1.15;margin:.4rem 0 1rem}
-  .social .nad{font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--roz)}
-  .platformy{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
-  .platformy span{background:#fff;border:1px solid #ffd6e3;border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.88rem;color:var(--granat)}
-  .lista-social{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.8rem}
-  .lista-social li{background:#fff;border-radius:16px;padding:.9rem 1rem;box-shadow:0 6px 18px rgba(29,22,64,.05)}
-  .lista-social b{display:block;color:var(--granat)}
-  .lista-social small{color:var(--szary)}
-  .telefon{width:min(320px,100%);margin-inline:auto;background:var(--granat);border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(29,22,64,.25);transform:rotate(3deg);transition:transform .4s}
-  .telefon:hover{transform:rotate(0) scale(1.02)}
-  .ekran{background:#fff;border-radius:32px;overflow:hidden;padding:14px}
-  .profil{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
-  .awatar{width:44px;height:44px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;color:#fff;font-weight:800}
-  .profil b{color:var(--granat);display:block;font-size:.9rem}.profil small{color:var(--szary);font-size:.75rem}
-  .siatka-postow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .post{aspect-ratio:1;border-radius:8px;position:relative;display:flex;align-items:flex-end;padding:5px;font-size:.62rem;font-weight:800;color:#fff;line-height:1.15;border:0;font-family:inherit;text-align:left;cursor:pointer}
-  .post .serce{position:absolute;top:4px;right:5px;font-size:.62rem;background:rgba(0,0,0,.25);border-radius:99px;padding:0 5px}
-  .post.polubiony .serce{background:var(--roz)}
-  .plan{margin-top:.8rem;background:#f7f5ff;border-radius:14px;padding:.6rem .8rem;font-size:.78rem;color:var(--granat);display:flex;justify-content:space-between}
-
-  /* ---------- REALIZACJE ---------- */
-  .realizacje{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .realizacja{background:#fff;border-radius:var(--promien);padding:1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;transition:transform .25s}
-  .realizacja:hover{transform:translateY(-5px)}
-  .realizacja .tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:.2rem .7rem;margin-bottom:.8rem}
-  .realizacja h3{color:var(--granat);font-size:1.15rem;margin-bottom:.4rem;letter-spacing:-.2px}
-  .realizacja.pusta{border:2px dashed #ddd5ff;background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;color:var(--szary)}
-  .narzedzia{margin-top:2.2rem;text-align:center}
-  .narzedzia p{font-weight:700;color:var(--granat);margin-bottom:.8rem}
-  .narzedzia .pigulki{justify-content:center}
-  .narzedzia .pigulki span{background:#fff;border:1px solid #ece7ff}
-
-  /* ---------- CENNIK ---------- */
-  .cennik{background:linear-gradient(180deg,var(--tlo),#f3efff 50%,var(--tlo))}
-  .pakiety{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-  .pakiet{position:relative;background:#fff;border-radius:var(--promien);padding:2rem 1.6rem;box-shadow:0 10px 30px rgba(29,22,64,.06);border:1px solid #f0ecff;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;overflow:hidden}
-  .pakiet:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,22,64,.12)}
-  .pakiet::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--akcent)}
-  .p-standard{--akcent:var(--mieta)}
-  .p-premium{--akcent:var(--gradient);border:2px solid var(--fiolet);box-shadow:0 20px 45px rgba(109,74,255,.18)}
-  .p-ultra{--akcent:var(--granat);background:var(--granat);color:#d9d4f5;border-color:var(--granat)}
-  .p-ultra::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--roz);filter:blur(90px);opacity:.35;right:-80px;top:-80px}
-  .p-ultra > *{position:relative;z-index:1}
-  .pakiet .wyroznienie{position:absolute;top:1.1rem;right:1.1rem;background:var(--gradient);color:#fff;font-size:.75rem;font-weight:800;border-radius:999px;padding:.25rem .75rem}
-  .pakiet h3{color:var(--granat);font-size:1.4rem;letter-spacing:-.3px}
-  .p-ultra h3,.pakiet.p-ultra .cena b{color:#fff}
-  .pakiet .opis{font-size:.95rem;margin:.3rem 0 1.2rem;min-height:3em}
-  .pakiet .cena{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid #f0ecff}
-  .p-ultra .cena{border-color:rgba(255,255,255,.14)}
-  .pakiet .cena small{font-size:.95rem;font-weight:600}
-  .pakiet .cena b{font-size:2.4rem;font-weight:800;letter-spacing:-1px;color:var(--granat)}
-  .pakiet .cena span{font-size:.9rem;color:var(--szary)}
-  .p-ultra .cena span{color:#b4add6}
-  .pakiet ul{list-style:none;display:grid;gap:.6rem;margin-bottom:1.8rem;font-size:.95rem}
-  .pakiet li{display:flex;gap:.6rem;align-items:flex-start}
-  .pakiet li::before{content:"✓";flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dcfaf4;color:#0f8a74;font-weight:800;font-size:.75rem;margin-top:.1rem}
-  .p-ultra li::before{background:rgba(255,255,255,.12);color:var(--pomarancz)}
-  .pakiet li.wszystko{font-weight:700;color:var(--granat)}
-  .p-ultra li.wszystko{color:#fff}
-  .pakiet .przycisk{margin-top:auto;text-align:center}
-  .dodatki{margin-top:2rem;background:#fff;border-radius:var(--promien);padding:1.6rem;border:2px dashed #ddd5ff;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
-  .dodatki h3{color:var(--granat);font-size:1.15rem}
-  .dodatki ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
-  .dodatki li{background:#f3f0ff;color:var(--granat);border-radius:999px;padding:.4rem .9rem;font-size:.9rem}
-  .dodatki li b{color:var(--fiolet)}
-  .uwaga-cennik{text-align:center;font-size:.88rem;color:var(--szary);margin-top:1.2rem}
-
-  /* ---------- JAK PRACUJEMY ---------- */
-  .jak{background:var(--granat);color:#d9d4f5;position:relative;overflow:hidden}
-  .jak .tytul-sekcji h2{color:#fff}
-  .kroki{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:krok;position:relative}
-  .kroki li{counter-increment:krok;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--promien);padding:1.6rem;transition:.3s}
-  .kroki li:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
-  .kroki li::before{content:counter(krok);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-weight:800;font-size:1.3rem;color:var(--granat);background:linear-gradient(135deg,var(--pomarancz),var(--roz));margin-bottom:1rem}
-  .kroki h3{color:#fff;margin-bottom:.4rem}
-
-  /* ---------- DLACZEGO ---------- */
-  .powody{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .powody li{display:flex;gap:1rem;align-items:flex-start;background:#fff;padding:1.4rem;border-radius:var(--promien);box-shadow:0 6px 20px rgba(29,22,64,.06)}
-  .powody .znak{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mieta);color:#fff;font-weight:800}
-  .powody strong{color:var(--granat);display:block}
-
-  /* ---------- KONTAKT ---------- */
-  .pudelko{text-align:center;padding:4rem 2rem;border-radius:32px;color:#fff;background:linear-gradient(120deg,var(--fiolet),var(--roz) 60%,var(--pomarancz));box-shadow:0 20px 45px rgba(109,74,255,.3);position:relative;overflow:hidden}
-  .pudelko h2{font-size:clamp(1.9rem,4.2vw,2.8rem);letter-spacing:-1px;margin-bottom:.8rem}
-  .pudelko p{max-width:560px;margin:0 auto 2rem;font-size:1.12rem}
-  .pudelko .akcje{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-  .pudelko .przycisk--obrys{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-  .stopka{text-align:center;padding:2rem 0;font-size:.92rem;color:var(--szary)}
-
-  /* ---------- Pojawianie się przy przewijaniu ---------- */
-  .js .pokaz{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-  .js .pokaz.widac{opacity:1;transform:none}
-
-  /* ---------- Tablet / telefon ---------- */
-  @media (max-width:900px){
-    .bento{grid-template-columns:1fr 1fr}
-    .k-auto{grid-column:span 2;grid-row:auto}
-    .k-social{grid-row:span 2}
-    .kalkulator,.social-uklad{grid-template-columns:1fr}
-    .realizacje,.kroki{grid-template-columns:1fr 1fr}
-    .pakiety{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
-    .pakiet .opis{min-height:0}
-    .dodatki{grid-template-columns:1fr}
-    .menu{display:none}
-  }
-  @media (max-width:600px){
-    .bento,.realizacje,.kroki,.lista-social{grid-template-columns:1fr}
-    .k-auto{grid-column:auto}.k-social{grid-row:auto}
-    .hero{padding:4rem 0 3rem}section{padding:3.5rem 0}
-    .pudelko{padding:3rem 1.3rem}
-    .przeplyw .wezel{font-size:.75rem;padding:.45rem .55rem}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-    .js .pokaz{opacity:1;transform:none}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="naglowek">
   <div class="kontener">
-    <a href="#" class="logo">Samo <span class="gradient-tekst">Się</span> AI</a>
-    <nav class="menu" aria-label="Menu główne">
+    <a href="index.html" class="logo">Samo <span class="gradient-tekst">Się</span> AI</a>
+    <nav class="menu" id="menu" aria-label="Menu główne">
       <ul>
-        <li><a href="#uslugi">Usługi</a></li>
-        <li><a href="#social-media">Social Media</a></li>
-        <li><a href="#realizacje">Realizacje</a></li>
-        <li><a href="#cennik">Cennik</a></li>
-        <li><a href="#jak-pracujemy">Jak pracujemy</a></li>
+        <li><a href="o-nas.html">O nas</a></li>
+        <li><a href="oferta.html">Oferta</a></li>
+        <li><a href="cennik.html">Cennik</a></li>
+        <li><a href="realizacje.html">Realizacje</a></li>
+        <li><a href="aktualnosci.html">Aktualności</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
-    <a href="#kontakt" class="przycisk przycisk--maly">Bezpłatna konsultacja</a>
+    <div class="prawa">
+      <a href="kontakt.html" class="przycisk przycisk--maly">Bezpłatna konsultacja</a>
+      <button class="burger" type="button" aria-label="Otwórz menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 
 <main>
-
   <!-- HERO -->
   <section class="hero">
     <div class="plama p1"></div><div class="plama p2"></div><div class="plama p3"></div>
@@ -267,7 +47,7 @@
       <h1>Praca, która<br><span class="gradient-tekst">robi się sama</span></h1>
       <p>Budujemy automatyzacje AI, strony internetowe i programy szyte na miarę, a do tego prowadzimy Twoje social media. Ty zajmujesz się firmą, a resztą zajmujemy się my.</p>
       <div class="akcje">
-        <a href="#kontakt" class="przycisk">Porozmawiajmy o Twojej firmie</a>
+        <a href="kontakt.html" class="przycisk">Porozmawiajmy o Twojej firmie</a>
         <a href="#kalkulator" class="przycisk przycisk--obrys">Policz, ile zyskasz →</a>
       </div>
 
@@ -281,7 +61,8 @@
     </div>
   </section>
 
-  <!-- USŁUGI – BENTO -->
+
+  <!-- USŁUGI -->
   <section id="uslugi">
     <div class="kontener">
       <header class="tytul-sekcji pokaz">
@@ -291,7 +72,7 @@
       </header>
 
       <div class="bento">
-        <a href="#kontakt" class="kafel k-auto pokaz">
+        <a href="oferta.html#automatyzacje" class="kafel k-auto pokaz">
           <span class="ikona">⚡</span>
           <h3>Automatyzacje AI</h3>
           <p>Zamieniamy powtarzalne zadania w procesy, które dzieją się same: od maila, przez dokumenty, po raport.</p>
@@ -304,7 +85,7 @@
           <span class="dalej">Zautomatyzuj swoją firmę →</span>
         </a>
 
-        <a href="#social-media" class="kafel k-social pokaz">
+        <a href="oferta.html#social-media" class="kafel k-social pokaz">
           <span class="ikona">📱</span>
           <h3>Social Media</h3>
           <p>Prowadzimy Instagram, Facebook, LinkedIn i TikTok: strategia, treści, rolki i publikacja.</p>
@@ -312,17 +93,17 @@
             <span style="background:var(--roz)"></span><span style="background:var(--pomarancz)"></span><span style="background:var(--fiolet)"></span>
             <span style="background:var(--mieta)"></span><span style="background:linear-gradient(135deg,var(--fiolet),var(--roz))"></span><span style="background:#ffd6e3"></span>
           </div>
-          <span class="dalej">Zobacz, jak działamy ↓</span>
+          <span class="dalej">Zobacz, jak działamy →</span>
         </a>
 
-        <a href="#kontakt" class="kafel k-www pokaz">
+        <a href="oferta.html#strony-www" class="kafel k-www pokaz">
           <span class="ikona">🌐</span>
           <h3>Strony WWW</h3>
           <p>Szybkie, nowoczesne i świetnie działające na telefonie.</p>
           <div class="mini-www" aria-hidden="true"><div class="pasek"><i></i><i></i><i></i></div><div class="tresc"><span></span><span></span><span></span></div></div>
         </a>
 
-        <a href="#kontakt" class="kafel k-apps pokaz">
+        <a href="oferta.html#programy" class="kafel k-apps pokaz">
           <span class="ikona">🧩</span>
           <h3>Programy dla firm</h3>
           <p>Narzędzia szyte na miarę: magazyn, grafik, panel klienta.</p>
@@ -344,54 +125,20 @@
           </div>
         </div>
       </div>
+      <div class="wiecej pokaz"><a href="oferta.html" class="przycisk przycisk--obrys">Zobacz pełną ofertę →</a></div>
     </div>
   </section>
 
-  <!-- SOCIAL MEDIA -->
-  <section id="social-media" class="social">
-    <div class="kontener social-uklad">
-      <div class="pokaz">
-        <span class="nad">Social Media</span>
-        <h2>Twoje profile prowadzą się <span class="gradient-tekst">(prawie) same</span></h2>
-        <p>Łączymy kreatywność z AI. Planujemy, tworzymy i publikujemy treści, które pasują do Twojej marki, a Ty co miesiąc dostajesz jasny raport wyników.</p>
-        <div class="platformy"><span>Instagram</span><span>Facebook</span><span>LinkedIn</span><span>TikTok</span></div>
-        <ul class="lista-social">
-          <li><b>🗓️ Strategia i plan</b><small>kalendarz treści na cały miesiąc</small></li>
-          <li><b>🎬 Rolki i grafiki</b><small>tworzone szybciej dzięki AI</small></li>
-          <li><b>🚀 Publikacja</b><small>w najlepszych godzinach</small></li>
-          <li><b>📈 Raport wyników</b><small>co działa i co dalej</small></li>
-        </ul>
-        <a href="#kontakt" class="przycisk">Chcę lepsze social media</a>
-      </div>
-      <div class="pokaz">
-        <div class="telefon">
-          <div class="ekran">
-            <div class="profil"><span class="awatar">S</span><div><b>@twojafirma</b><small>przykładowy feed · kliknij ♥</small></div></div>
-            <div class="siatka-postow" id="posty">
-              <button class="post" style="background:var(--roz)"><span class="serce">♥ 128</span>3 automaty na start</button>
-              <button class="post" style="background:var(--fiolet)"><span class="serce">♥ 94</span>Kulisy wdrożenia</button>
-              <button class="post" style="background:var(--pomarancz)"><span class="serce">♥ 211</span>AI w małej firmie?</button>
-              <button class="post" style="background:var(--mieta)"><span class="serce">♥ 76</span>Przed / Po</button>
-              <button class="post" style="background:linear-gradient(135deg,var(--fiolet),var(--roz))"><span class="serce">♥ 163</span>5 błędów na IG</button>
-              <button class="post" style="background:var(--granat)"><span class="serce">♥ 142</span>Poznaj nas</button>
-            </div>
-            <div class="plan"><span>🗓️ Zaplanowane w tym miesiącu</span><b>12 postów</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REALIZACJE -->
-  <section id="realizacje">
+  <!-- REALIZACJE (skrót) -->
+  <section id="realizacje" class="social">
     <div class="kontener">
       <header class="tytul-sekcji pokaz">
         <span class="nad">Realizacje</span>
         <h2>Doświadczenie, które widać</h2>
         <p>Nie obiecujemy, tylko pokazujemy. Oto, co już zbudowaliśmy.</p>
       </header>
+
       <div class="realizacje">
-        <!-- TODO: zapytać klienta o zgodę na pokazanie realizacji i dopisać wynik (np. ile czasu oszczędza) -->
         <article class="realizacja pokaz">
           <span class="tag" style="background:#dcfaf4;color:#0f8a74">🧩 Program dla firmy</span>
           <h3>Magazyn implantów dla gabinetu stomatologicznego</h3>
@@ -402,97 +149,38 @@
           <h3>Rozliczanie najemców dla firmy zarządzającej budynkiem</h3>
           <p>Program sam oblicza koszty mediów i części wspólnych dla każdego najemcy, a na koniec miesiąca daje gotowy raport do druku.</p>
         </article>
-        <article class="realizacja pokaz">
-          <span class="tag" style="background:#fff2dc;color:#a86a00">🌐 Strona WWW</span>
-          <h3>Strona Samo Się AI</h3>
-          <p>Ta strona: zaprojektowana i zbudowana przez nas, z interaktywnymi elementami i kalkulatorem.</p>
-        </article>
-        <article class="realizacja pusta pokaz">
-          <div><div style="font-size:2rem">✨</div><b style="color:var(--granat)">Tu może być Twoja firma</b><p>Kolejne case study już wkrótce</p></div>
-        </article>
       </div>
-      <!-- TODO: zostawić tylko narzędzia, których naprawdę używamy -->
-      <div class="narzedzia pokaz">
-        <p>Pracujemy m.in. z:</p>
-        <div class="pigulki"><span>ChatGPT</span><span>Claude</span><span>Make</span><span>n8n</span><span>Zapier</span><span>Google Workspace</span><span>Meta Business Suite</span></div>
-      </div>
+      <div class="wiecej pokaz"><a href="realizacje.html" class="przycisk przycisk--obrys">Zobacz wszystkie realizacje →</a></div>
     </div>
   </section>
 
-  <!-- CENNIK -->
-  <section id="cennik" class="cennik">
+  <!-- CENNIK (skrót) -->
+  <section id="cennik">
     <div class="kontener">
       <header class="tytul-sekcji pokaz">
         <span class="nad">Cennik</span>
-        <h2>Strony internetowe: <span class="gradient-tekst">wybierz pakiet</span></h2>
-        <p>Od prostej wizytówki po stronę, która sama obsługuje klientów. Każdą stronę robimy tak, żeby świetnie działała na telefonie.</p>
+        <h2>Strony internetowe <span class="gradient-tekst">od 999 zł</span></h2>
+        <p>Trzy pakiety: od prostej wizytówki po stronę, która sama obsługuje klientów.</p>
       </header>
 
-      <div class="pakiety">
-        <article class="pakiet p-standard pokaz">
-          <h3>Standard</h3>
-          <p class="opis">Prosta strona, która wygląda profesjonalnie.</p>
-          <div class="cena"><small>od</small> <b>999 zł</b> <span>netto</span></div>
-          <ul>
-            <li>Strona-wizytówka na jednej przewijanej stronie (do 5 sekcji, np. powitanie, oferta, o nas, galeria, kontakt)</li>
-            <li>Działa na telefonie, tablecie i komputerze</li>
-            <li>Kolory i logo Twojej firmy</li>
-            <li>Formularz kontaktowy, mapa dojazdu, linki do social mediów</li>
-            <li>Podstawowe SEO: tytuł, opis, zgłoszenie do Google</li>
-            <li>Podpięcie domeny i certyfikat SSL (kłódka)</li>
-            <li>1 runda poprawek</li>
-            <li>Gotowa w ok. 7 dni roboczych</li>
-          </ul>
-          <a href="#kontakt" class="przycisk przycisk--obrys">Zapytaj o wycenę</a>
-        </article>
-
-        <article class="pakiet p-premium pokaz">
-          <span class="wyroznienie">⭐ Najczęściej wybierany</span>
-          <h3>Premium</h3>
-          <p class="opis">Pełna strona firmowa, która przyciąga klientów z Google.</p>
-          <div class="cena"><small>od</small> <b>1 999 zł</b> <span>netto</span></div>
-          <ul>
-            <li class="wszystko">Wszystko ze Standard, a do tego:</li>
-            <li>Do 6 podstron (np. o nas, oferta, cennik, realizacje, aktualności, kontakt)</li>
-            <li>Indywidualny projekt graficzny, bez gotowego szablonu</li>
-            <li>Teksty napisane przez nas, pod klienta i pod Google</li>
-            <li>Rozszerzone SEO: wizytówka Google, Search Console, mapa strony</li>
-            <li>Statystyki odwiedzin i baner cookies zgodny z RODO</li>
-            <li>Możliwość samodzielnej edycji treści</li>
-            <li>2 rundy poprawek</li>
-            <li>Gotowa w ok. 14 dni roboczych</li>
-          </ul>
-          <a href="#kontakt" class="przycisk">Zapytaj o wycenę</a>
-        </article>
-
-        <article class="pakiet p-ultra pokaz">
-          <h3>Ultra</h3>
-          <p class="opis">Strona, która pracuje za Ciebie. Wtedy wszystko robi się samo.</p>
-          <div class="cena"><small>od</small> <b>3 999 zł</b> <span>netto</span></div>
-          <ul>
-            <li class="wszystko">Wszystko z Premium, a do tego:</li>
-            <li>Dowolna liczba podstron i wersje językowe</li>
-            <li>Funkcje na miarę: rezerwacje online, mały sklep lub strefa klienta</li>
-            <li>Asystent AI, który odpowiada klientom 24/7</li>
-            <li>Automatyzacje: zgłoszenie z formularza od razu trafia na Twój e-mail, SMS albo do arkusza, a klient dostaje automatyczną odpowiedź</li>
-            <li>Animacje i dopracowane detale</li>
-            <li>3 miesiące opieki technicznej w cenie</li>
-            <li>Termin ustalamy indywidualnie</li>
-            <li>Koszty usług zewnętrznych (np. AI, SMS, płatności) według zużycia</li>
-          </ul>
-          <a href="#kontakt" class="przycisk przycisk--jasny">Zapytaj o wycenę</a>
-        </article>
+      <div class="mini-cennik">
+        <a href="cennik.html" class="mini-pakiet pokaz" style="--akcent:var(--mieta)">
+          <b>Standard</b>
+          <div><small>od</small> <span class="kwota">999 zł</span> <small>netto</small></div>
+          <small>Strona-wizytówka na jednej stronie</small>
+        </a>
+        <a href="cennik.html" class="mini-pakiet pokaz" style="--akcent:linear-gradient(90deg,var(--fiolet),var(--roz))">
+          <b>Premium</b>
+          <div><small>od</small> <span class="kwota">1 999 zł</span> <small>netto</small></div>
+          <small>Pełna strona firmowa z podstronami</small>
+        </a>
+        <a href="cennik.html" class="mini-pakiet pokaz" style="--akcent:var(--granat)">
+          <b>Ultra</b>
+          <div><small>od</small> <span class="kwota">3 999 zł</span> <small>netto</small></div>
+          <small>Strona z asystentem AI i automatyzacjami</small>
+        </a>
       </div>
-
-      <div class="dodatki pokaz">
-        <h3>➕ Dodatki</h3>
-        <ul>
-          <li>Opieka techniczna (aktualizacje, kopie zapasowe, drobne zmiany): <b>od 150 zł/mies.</b></li>
-          <li>Dodatkowa podstrona: <b>od 250 zł</b></li>
-          <li>Hosting i domena: <b>według cennika dostawcy</b>, wszystko ustawimy za Ciebie</li>
-        </ul>
-      </div>
-      <p class="uwaga-cennik">Ceny netto, do kwot należy doliczyć 23% VAT. Dokładną wycenę przygotujemy po krótkiej, bezpłatnej rozmowie.</p>
+      <div class="wiecej pokaz"><a href="cennik.html" class="przycisk">Porównaj pakiety →</a></div>
     </div>
   </section>
 
@@ -503,6 +191,7 @@
         <h2>Jak pracujemy</h2>
         <p>Prosto, krok po kroku, bez technicznego żargonu.</p>
       </header>
+
       <ol class="kroki">
         <li class="pokaz"><h3>Rozmowa</h3><p>Poznajemy Twoją firmę i sprawdzamy, co zabiera najwięcej czasu.</p></li>
         <li class="pokaz"><h3>Plan</h3><p>Pokazujemy, co da się zautomatyzować i ile to da, zanim cokolwiek zbudujemy.</p></li>
@@ -519,24 +208,66 @@
         <h2>Dlaczego Samo Się?</h2>
         <p>Bo wierzymy, że technologia ma ułatwiać życie, a nie je komplikować.</p>
       </header>
+
       <ul class="powody">
         <li class="pokaz"><span class="znak">✓</span><div><strong>Oszczędność czasu</strong>Odzyskujesz godziny, które dziś znikają na powtarzalnych zadaniach.</div></li>
         <li class="pokaz"><span class="znak">✓</span><div><strong>Mówimy po ludzku</strong>Wyjaśniamy wszystko prosto, więc nie musisz znać się na technologii.</div></li>
         <li class="pokaz"><span class="znak">✓</span><div><strong>Wszystko w jednym miejscu</strong>Automaty, strona, programy i social media od jednego zespołu.</div></li>
         <li class="pokaz"><span class="znak">✓</span><div><strong>Mniej błędów</strong>Automat się nie męczy i nie robi literówek przy przepisywaniu danych.</div></li>
       </ul>
+      <div class="wiecej pokaz"><a href="o-nas.html" class="przycisk przycisk--obrys">Poznaj nas bliżej →</a></div>
     </div>
   </section>
 
-  <!-- KONTAKT -->
-  <section id="kontakt">
+  <!-- AKTUALNOŚCI (skrót) -->
+  <section id="aktualnosci" class="social">
+    <div class="kontener">
+      <header class="tytul-sekcji pokaz">
+        <span class="nad">Aktualności</span>
+        <h2>Wiedza, która oszczędza czas</h2>
+        <p>Praktyczne porady o automatyzacjach, social mediach i stronach internetowych.</p>
+      </header>
+
+      <div class="wpisy">
+        <a href="wpis-5-rzeczy-do-automatyzacji.html" class="wpis-karta pokaz">
+          <div class="okladka" style="background:linear-gradient(135deg,#efeaff,#ffe6ee)">⚡</div>
+          <div class="tresc">
+            <time datetime="2026-12-23">23 grudnia 2026 · Automatyzacje</time>
+            <h2>5 rzeczy, które możesz zautomatyzować w małej firmie od zaraz</h2>
+            <p>Maile, faktury, przypomnienia, raporty i social media. Pokazujemy, od czego zacząć, żeby szybko odzyskać kilka godzin tygodniowo.</p>
+            <span class="dalej">Czytaj dalej →</span>
+          </div>
+        </a>
+        <a href="wpis-ai-w-social-mediach.html" class="wpis-karta pokaz">
+          <div class="okladka" style="background:linear-gradient(135deg,#ffe6ee,#fff2dc)">📱</div>
+          <div class="tresc">
+            <time datetime="2026-12-23">23 grudnia 2026 · Social Media</time>
+            <h2>Jak AI pomaga prowadzić social media (i czego nie zastąpi)</h2>
+            <p>AI przyspiesza pisanie, montaż i planowanie. Ale to człowiek decyduje, co naprawdę pasuje do Twojej marki.</p>
+            <span class="dalej">Czytaj dalej →</span>
+          </div>
+        </a>
+        <a href="wpis-ile-kosztuje-strona.html" class="wpis-karta pokaz">
+          <div class="okladka" style="background:linear-gradient(135deg,#fff2dc,#dcfaf4)">🌐</div>
+          <div class="tresc">
+            <time datetime="2026-12-23">23 grudnia 2026 · Strony WWW</time>
+            <h2>Ile kosztuje strona internetowa dla małej firmy?</h2>
+            <p>Od 999 zł za wizytówkę do strony, która sama obsługuje klientów. Wyjaśniamy, za co płacisz w każdym pakiecie.</p>
+            <span class="dalej">Czytaj dalej →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="kontener">
       <div class="pudelko pokaz">
         <h2>Niech praca zrobi się sama</h2>
         <p>Napisz, co zabiera Ci najwięcej czasu. Na bezpłatnej konsultacji pokażemy, co da się zautomatyzować.</p>
         <div class="akcje">
-          <a href="mailto:kontakt@samosie.io" class="przycisk przycisk--jasny">✉️ Napisz do nas</a>
-          <a href="https://instagram.com/samosie.ai" target="_blank" rel="noopener" class="przycisk przycisk--obrys">📸 @samosie.ai</a>
+          <a href="kontakt.html" class="przycisk przycisk--jasny">📝 Wypełnij krótką ankietę</a>
+          <a href="mailto:kontakt@samosie.io" class="przycisk przycisk--obrys">✉️ kontakt@samosie.io</a>
         </div>
       </div>
     </div>
@@ -544,67 +275,45 @@
 
 </main>
 
-<footer class="stopka">
-  <div class="kontener"><p>© 2026 Samo Się AI · Automatyzacje AI · Social Media · Strony WWW · Programy dla firm</p></div>
+<footer class="stopka-duza">
+  <div class="kontener">
+    <div class="kolumny">
+      <div>
+        <a href="index.html" class="logo">Samo <span class="gradient-tekst">Się</span> AI</a>
+        <p style="margin-top:.8rem">Automatyzacje AI, social media, strony internetowe i programy dla firm. Technologia po ludzku.</p>
+      </div>
+      <div>
+        <h4>Strony</h4>
+        <ul>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="oferta.html">Oferta</a></li>
+          <li><a href="cennik.html">Cennik</a></li>
+          <li><a href="realizacje.html">Realizacje</a></li>
+          <li><a href="aktualnosci.html">Aktualności</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Usługi</h4>
+        <ul>
+          <li><a href="oferta.html#automatyzacje">Automatyzacje AI</a></li>
+          <li><a href="oferta.html#social-media">Social Media</a></li>
+          <li><a href="oferta.html#strony-www">Strony WWW</a></li>
+          <li><a href="oferta.html#programy">Programy dla firm</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="mailto:kontakt@samosie.io">kontakt@samosie.io</a></li>
+          <li><a href="https://instagram.com/samosie.ai" target="_blank" rel="noopener">Instagram @samosie.ai</a></li>
+          <li><a href="kontakt.html">Formularz kontaktowy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dol">© 2026 Samo Się AI · Wszystkie prawa zastrzeżone</div>
+  </div>
 </footer>
 
-<script>
-  document.documentElement.classList.add('js');
-
-  // Pojawianie się elementów przy przewijaniu
-  const elementy = document.querySelectorAll('.pokaz');
-  if ('IntersectionObserver' in window) {
-    const obserwator = new IntersectionObserver(wpisy => {
-      wpisy.forEach(w => { if (w.isIntersecting) { w.target.classList.add('widac'); obserwator.unobserve(w.target); } });
-    }, { threshold: 0.12 });
-    elementy.forEach(el => obserwator.observe(el));
-  } else {
-    elementy.forEach(el => el.classList.add('widac'));
-  }
-  // zabezpieczenie: po 2,5 s pokaż wszystko, gdyby coś nie zadziałało
-  setTimeout(() => elementy.forEach(el => el.classList.add('widac')), 2500);
-
-  // Powiadomienia w hero
-  const pow = document.querySelectorAll('.powiadomienie');
-  let nr = 0;
-  pow[0].classList.add('aktywne');
-  setInterval(() => {
-    pow[nr].classList.remove('aktywne');
-    nr = (nr + 1) % pow.length;
-    pow[nr].classList.add('aktywne');
-  }, 2600);
-
-  // Kalkulator oszczędności
-  const suwak = document.getElementById('godziny');
-  function przelicz() {
-    const h = +suwak.value;
-    const rocznie = Math.round(h * 52 * 0.7);
-    document.getElementById('godzinyW').textContent = h + ' h';
-    document.getElementById('wynikH').textContent = rocznie.toLocaleString('pl-PL');
-    document.getElementById('wynikZl').textContent = (rocznie * 80).toLocaleString('pl-PL') + ' zł';
-  }
-  suwak.addEventListener('input', przelicz);
-  przelicz();
-
-  // Serduszka w podglądzie feedu
-  document.querySelectorAll('#posty .post').forEach(p => p.addEventListener('click', () => {
-    const s = p.querySelector('.serce');
-    const n = parseInt(s.textContent.replace(/\D/g, ''), 10);
-    const polubiony = p.classList.toggle('polubiony');
-    s.textContent = '♥ ' + (polubiony ? n + 1 : n - 1);
-  }));
-
-  // Delikatne przechylanie kafelków za myszką
-  if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.kafel').forEach(k => {
-      k.addEventListener('mousemove', e => {
-        const r = k.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        k.style.transform = `translateY(-6px) perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-      });
-      k.addEventListener('mouseleave', () => k.style.transform = '');
-    });
-  }
-</script>
+<script src="script.js"></script>
 </body>
 </html>
