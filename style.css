@@ -214,7 +214,6 @@ section{padding:5rem 0}
   .pakiety{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
   .pakiet .opis{min-height:0}
   .dodatki{grid-template-columns:1fr}
-  .menu{display:none}
 }
 @media (max-width:600px){
   .bento,.realizacje,.kroki,.lista-social{grid-template-columns:1fr}
@@ -358,18 +357,29 @@ section.bez-gory{padding-top:1rem}
 .stopka-duza a:hover{color:#fff}
 .stopka-duza .dol{border-top:1px solid rgba(255,255,255,.1);padding-top:1.3rem;font-size:.85rem;text-align:center}
 
+/* tablet i wąskie okna: menu w drugim, poziomym rzędzie pod logo */
+@media (max-width:1000px) and (min-width:481px){
+  .naglowek .kontener{flex-wrap:wrap;row-gap:.4rem;padding-bottom:.5rem}
+  .menu{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
+  .menu ul{justify-content:center;min-width:max-content;margin-inline:auto}
+  .menu a{padding:.4rem .75rem;font-size:.92rem;white-space:nowrap}
+}
 @media (max-width:900px){
+  .usluga,.historia,.kontakt-uklad{grid-template-columns:1fr;gap:2rem}
+  .usluga:nth-child(even) .usluga-wizual{order:0}
+  .mini-cennik,.wpisy{grid-template-columns:1fr 1fr}
+  .dla-kogo{grid-template-columns:1fr 1fr}
+  .stopka-duza .kolumny{grid-template-columns:1fr 1fr}
+}
+/* telefon: menu rozwijane pod przyciskiem ☰ */
+@media (max-width:480px){
   .burger{display:grid}
   .menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #ece7ff;box-shadow:0 20px 30px rgba(29,22,64,.08);display:none;padding:1rem 1.25rem}
   .menu.otwarte{display:block}
   .menu ul{flex-direction:column;gap:.2rem}
   .menu a{display:block;padding:.75rem 1rem;font-size:1rem}
   .naglowek .prawa .przycisk{display:none}
-  .usluga,.historia,.kontakt-uklad{grid-template-columns:1fr;gap:2rem}
-  .usluga:nth-child(even) .usluga-wizual{order:0}
-  .mini-cennik,.wpisy{grid-template-columns:1fr 1fr}
-  .dla-kogo{grid-template-columns:1fr 1fr}
-  .stopka-duza .kolumny{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
   .mini-cennik,.wpisy,.pola,.dla-kogo,.stopka-duza .kolumny{grid-template-columns:1fr}
